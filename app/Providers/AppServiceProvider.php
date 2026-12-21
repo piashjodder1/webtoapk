@@ -36,6 +36,11 @@ class AppServiceProvider extends ServiceProvider
         // We rely on TrustProxies middleware in bootstrap/app.php instead of forcing scheme.
         // This allows the app to work seamlessly on both http://127.0.0.1:8000 and https://app.domain.com
 
+        // Emit root-relative paths for Vite assets so styles/scripts load over both localhost and HTTPS proxies
+        \Illuminate\Support\Facades\Vite::createAssetPathsUsing(
+            fn (string $path, ?bool $secure = null) => '/' . ltrim($path, '/')
+        );
+
         // Dynamically override public storage URL to use the current domain dynamically
         config(['filesystems.disks.public.url' => asset('storage')]);
 

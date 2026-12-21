@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Admin;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -16,11 +17,10 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // Create Admin User
-        User::create([
+        Admin::create([
             'name' => 'SaaS Admin',
             'email' => 'admin@example.com',
             'password' => bcrypt('password'),
-            'role' => 'admin',
             'email_verified_at' => now(),
         ]);
 
@@ -29,7 +29,6 @@ class DatabaseSeeder extends Seeder
             'name' => 'SaaS User',
             'email' => 'user@example.com',
             'password' => bcrypt('password'),
-            'role' => 'user',
             'email_verified_at' => now(),
         ]);
 
